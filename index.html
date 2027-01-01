@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5f2">
+<title>Mrs Heheh Queen ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0e8;--paper:#fffaf5;--ink:#403747;--muted:#887b88;
+  --sage:#aab6a0;--sage-dark:#65765f;--lav:#c9b9d8;--rose:#d99bb6;
+  --plum:#765879;--line:rgba(64,55,71,.13);--shadow:0 14px 40px rgba(64,48,68,.11);
+  --serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+header{position:sticky;top:0;z-index:1000;background:rgba(247,240,232,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:11px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{text-decoration:none;font:600 20px var(--serif);white-space:nowrap}
+.brand span{color:#b16e91}
+.navlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:12px;transition:color .2s}
+.navlinks a:hover{color:var(--plum)}
+.menu{display:none;border:0;background:none;color:var(--ink);font-size:23px}
+section{padding:78px 0}
+.wrap{max-width:1000px;margin:auto;padding:0 5%}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.2}
+h1{font-size:clamp(38px,7vw,72px)}
+h2{font-size:clamp(27px,4.5vw,43px)}
+h3{font-size:22px}
+p{margin:0 0 14px}
+.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage-dark);font-weight:700}
+.lead{max-width:570px;color:var(--muted);font-size:15px;line-height:1.8}
+.section-head{margin-bottom:28px}
+.section-head h2 em{color:#a66e91}
+.btn,.hero-btn{border:0;border-radius:30px;padding:12px 22px;background:var(--plum);color:white;font-weight:700;box-shadow:0 8px 22px #7658792a;transition:transform .2s,box-shadow .2s}
+.btn:hover,.hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #76587940}
+.btn.sage{background:var(--sage-dark)}
+.text-link{border:0;background:none;color:var(--sage-dark);font-size:12px;font-weight:700}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Queen poster hero */
+.queen-hero{min-height:auto;padding:35px 14px 55px;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at center,#f6d9ec,#e8dafa 52%,#d8d7ef)}
+.queen-poster-link{display:block;width:100%;max-width:1050px;border-radius:18px;overflow:hidden;box-shadow:0 24px 65px #4228533d;animation:posterEnter 1s ease both}
+.queen-poster{display:block;width:100%;height:auto}
+@keyframes posterEnter{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Memories uploader */
+#memories{background:#f8f2eb}
+.image-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.image-card{min-height:155px;border-radius:12px;display:flex;align-items:end;overflow:hidden;background:linear-gradient(145deg,#c5b6d6,#a5b5a0);color:white}
+.image-card:nth-child(2){background:linear-gradient(145deg,#dba9b9,#b8a9c9)}
+.image-card:nth-child(3){background:linear-gradient(145deg,#9eabb5,#c6b4a1)}
+.image-card .caption{width:100%;padding:15px;background:linear-gradient(transparent,#302638b8)}
+.image-card h3{font-size:19px}.image-card p{font-size:12px;margin:0;color:#fff}
+.upload-box{padding:18px;background:var(--paper);border:1px dashed var(--sage-dark);border-radius:12px}
+.upload-box label{font-size:12px;font-weight:700;color:var(--sage-dark);cursor:pointer}
+.upload-box input{display:block;margin-top:10px;max-width:100%}
+.upload-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.upload-grid img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+/* Cafe */
+#cafe{background:#eee8dd}
+.cafe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.food-card{background:var(--paper);padding:22px;border-radius:14px;box-shadow:var(--shadow);text-align:center}
+.food-card h3{margin-bottom:9px}.food-card p{font-size:13px;color:var(--muted)}
+.order-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;font-size:11px}
+
+/* Bubble game */
+#game{background:#3c3548;color:#fff}
+#game .eyebrow,#game .lead{color:#e4d7e8}
+#game h2{color:#fff}
+.bubble-board{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:25px 0}
+.bubble{width:54px;height:54px;border-radius:50%;border:1px solid #ffffff80;background:#ffffff20;color:white;font-size:21px;transition:transform .2s,opacity .2s}
+.bubble:active{transform:scale(1.2)}
+.score{text-align:center;font:24px var(--serif)}
+
+/* Animals */
+.animals{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.animal{background:var(--paper);padding:20px 12px;border-radius:14px;text-align:center;box-shadow:var(--shadow)}
+.animal .animal-icon{font-size:35px}.animal p{font-size:12px;color:var(--muted)}
+.animal button{border:0;background:#e8e9df;color:var(--sage-dark);padding:8px 13px;border-radius:20px;font-size:11px}
+
+/* Future board */
+#future{background:#f0e9f2}
+.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.board-form,.wishes{background:var(--paper);padding:20px;border-radius:13px}
+.board-form textarea{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.wish{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;margin-bottom:8px;background:#f4edf3;border-left:3px solid var(--rose);border-radius:6px;font:15px var(--serif)}
+.wish button{border:0;background:none;color:#9a6b80;font-size:18px}
+
+/* Apology timeline */
+.timeline{position:relative;margin-top:28px}
+.timeline:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#aab6a0}
+.timeline-item{position:relative;padding-left:40px;margin-bottom:35px}
+.timeline-item:before{content:"";position:absolute;left:4px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--sage-dark)}
+.timeline-item .number{font-size:10px;letter-spacing:2px;color:var(--sage-dark);margin-bottom:6px}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.video-card{background:#eee8df;padding:12px;border-radius:10px}
+.video-card video{width:100%;max-height:280px;border-radius:7px;background:#211d24}
+.video-card h4{margin-top:8px;font-size:17px}
+.video-card p{font-size:12px;color:var(--muted)}
+.audio-card{background:var(--paper);padding:14px;border-radius:10px;margin-top:12px}
+.audio-card strong{display:block;font:17px var(--serif);margin-bottom:7px}
+audio{width:100%;max-width:100%}
+
+/* Mood rescue */
+.mood-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}
+.mood-btn{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:10px;text-align:left}
+.mood-btn span{display:block;font:18px var(--serif)}
+.mood-btn small{color:var(--muted)}
+.mood-btn.active{background:#e5ebdf;border-color:var(--sage-dark)}
+#moodResult{background:var(--paper);padding:18px;border-radius:12px;min-height:85px}
+#moodResult p{font-size:13px;color:var(--muted)}
+
+/* Surprise drawer */
+#surprise{background:#eee5dc}
+.surprise-inner{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.drawer{background:var(--paper);padding:25px;border-radius:15px;text-align:center;box-shadow:var(--shadow)}
+.drawer-icon{font-size:45px}.drawer-message{font:19px var(--serif);min-height:65px;margin:15px 0}
+
+/* Anger department */
+#anger{background:#f3e7e3}
+.anger-card{background:linear-gradient(135deg,#a8757c,#765879);color:#fff;padding:35px 25px;border-radius:18px;text-align:center}
+.anger-card .eyebrow,.anger-card p{color:#f8e9ed}
+.anger-card h2{margin:12px 0}
+#angerOutput{font:19px var(--serif);min-height:45px;margin:18px 0}
+.anger-card .btn{background:#fff5ef;color:#765879}
+
+/* Vault */
+#vault{background:#3d3548;color:#fff;text-align:center}
+#vault .eyebrow,#vault .lead{color:#e2d5e6}
+.vault-box{max-width:520px;margin:25px auto 0;padding:25px;background:#ffffff0d;border:1px solid #ffffff38;border-radius:14px}
+.vault-box input{width:100%;padding:12px;border-radius:7px;border:1px solid var(--line);margin:12px 0}
+#vaultMessage{display:none;text-align:left;background:#fffaf3;color:var(--ink);padding:20px;border-radius:10px;margin-top:18px}
+footer{text-align:center;padding:45px 5%;background:#e9e0e8}
+footer h2{font-size:26px;margin:8px 0}
+footer p{font-size:12px;color:var(--muted)}
+
+/* Polaroid wall */
+.polaroid-section{background:linear-gradient(180deg,#f5edf4,#f9f1e9)}
+.polaroid-wall{max-width:950px;margin:38px auto 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;justify-items:center;align-items:center}
+.polaroid{width:100%;max-width:225px;padding:10px 10px 17px;background:#fffdf8;box-shadow:0 12px 28px #48354a24;border-radius:3px;transition:transform .3s,box-shadow .3s}
+.polaroid:hover{transform:rotate(0) translateY(-8px) scale(1.04);box-shadow:0 20px 38px #48354a35;z-index:2}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee3eb}
+.polaroid figcaption{padding-top:12px;text-align:center;color:#735d6d;font:14px var(--serif)}
+.tilt-left{transform:rotate(-3deg)}.tilt-right{transform:rotate(3deg)}
+.polaroid-note{text-align:center;color:#987d91;font:italic 15px var(--serif);margin-top:28px}
+
+/* Love letter */
+.love-notes-section{background:linear-gradient(180deg,#f9f1e9,#f2e8f1)}
+.love-letter-card{max-width:760px;margin:auto;padding:clamp(24px,6vw,58px);background:#fffdf9;border-radius:9px;box-shadow:0 20px 60px #5a3d5a18;text-align:left;color:#655563;line-height:2;font-size:15px}
+.letter-decoration{text-align:center;color:#c17b9f;font-size:36px;margin-bottom:15px}
+.letter-greeting{font:22px var(--serif);color:#96628b}
+.love-letter-card>p{margin:23px 0}
+.letter-photo{max-width:300px;margin:32px auto;padding:9px 9px 16px;background:white;box-shadow:0 10px 28px #4b35451f;transform:rotate(2deg);text-align:center}
+.letter-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.letter-photo span{display:block;padding-top:12px;font:14px var(--serif);color:#886c83}
+.letter-quote{margin:32px 0;padding:22px;border-left:3px solid #c58aaa;background:#f9eff5;color:#94648a;font:italic 20px/1.7 var(--serif)}
+.letter-ending{color:#93618a;font:19px/1.8 var(--serif)}
+.letter-signature{text-align:right;margin-top:28px;color:#ad7197;font:italic 19px var(--serif)}
+
+/* Heartstorm */
+.heartstorm-section{text-align:center;background:radial-gradient(ellipse at center,#f7e9f1,#eee6f4)}
+.heartstorm-button{border:0;border-radius:50px;padding:17px 28px;background:linear-gradient(135deg,#bd719e,#805d9d);color:#fff;font-weight:700;box-shadow:0 12px 30px #a66c9140;transition:transform .25s}
+.heartstorm-button:hover{transform:translateY(-4px) scale(1.03)}
+.heartstorm-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#684b7e,#251c3e 80%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.heartstorm-overlay.active{opacity:1;visibility:visible}
+#heartstorm-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.storm-particle{position:absolute;bottom:-70px;animation:heartRise linear forwards;pointer-events:none;filter:drop-shadow(0 0 10px #ffc1e8)}
+@keyframes heartRise{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-115vh) rotate(35deg) scale(1.3);opacity:0}}
+.heartstorm-message{z-index:2;position:relative;max-width:540px;width:100%;padding:38px 24px;border:1px solid #ffffff55;border-radius:25px;background:#fff1f2ed;box-shadow:0 25px 90px #10091c77;text-align:center;animation:stormPop .55s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes stormPop{from{transform:scale(.75) translateY(20px);opacity:0}to{transform:scale(1);opacity:1}}
+.storm-crown{color:#b66b99;font-size:40px}.storm-small{letter-spacing:3px;font-size:11px;color:#9a6688}
+.heartstorm-message h2{font-size:clamp(28px,7vw,43px);color:#65436d;margin:12px 0}
+.storm-main{font:22px var(--serif);color:#805271}.storm-sub{color:#866d83}
+.storm-close{margin-top:18px;border:0;border-radius:30px;padding:13px 20px;background:#815c91;color:white}
+
+/* Fixed controls and toast */
+.music-control{position:fixed;right:14px;bottom:14px;z-index:1100;background:#3d3548;color:white;padding:10px 15px;border:1px solid #ffffff40;border-radius:30px;display:flex;align-items:center;gap:9px;font-size:12px;box-shadow:var(--shadow)}
+.disc{width:22px;height:22px;border-radius:50%;background:#d5b978;color:#30352f;display:grid;place-items:center}
+.music-control.playing .disc{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:75px;transform:translate(-50%,20px);z-index:2000;background:#3d3548;color:white;padding:10px 18px;border-radius:25px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.navlinks{gap:9px}.navlinks a{font-size:11px}.polaroid-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .menu{display:block}
+  .navlinks{display:none;position:absolute;top:58px;left:0;right:0;background:var(--cream);padding:16px 5%;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+  .navlinks.open{display:flex}
+  .cafe-grid{grid-template-columns:1fr}
+  .animals{grid-template-columns:repeat(2,1fr)}
+  .image-grid{grid-template-columns:1fr}
+  .board-grid,.surprise-inner{grid-template-columns:1fr}
+  .upload-grid{grid-template-columns:repeat(2,1fr)}
+  .queen-hero{padding:20px 9px 35px}
+  .queen-poster-link{border-radius:11px}
+}
+@media(max-width:500px){
+  section{padding:55px 0}
+  .video-grid{grid-template-columns:1fr}
+  .polaroid-wall{gap:17px 12px}
+  .polaroid{padding:7px 7px 13px}
+  .polaroid figcaption{font-size:12px}
+  .love-letter-card{font-size:14px;line-height:1.9;padding:24px 19px}
+  .letter-quote{font-size:17px}
+  .music-control{right:9px;bottom:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* Soft spacing + colour transitions (visual polish only) */
+section:not(.queen-hero) {
+  position: relative;
+  isolation: isolate;
+  padding-top: 92px;
+  padding-bottom: 92px;
+}
+section:not(.queen-hero)::before,
+section:not(.queen-hero)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 62px;
+  z-index: -1;
+  pointer-events: none;
+}
+section:not(.queen-hero)::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--cream), transparent);
+}
+section:not(.queen-hero)::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--cream), transparent);
+}
+#game::before, #vault::before {
+  background: linear-gradient(to bottom, var(--cream), transparent);
+}
+#game::after, #vault::after {
+  background: linear-gradient(to top, var(--cream), transparent);
+}
+.section-head { margin-bottom: 38px; }
+.section-head .lead { margin-top: 10px; }
+.image-grid, .cafe-grid, .animals, .board-grid,
+.video-grid, .mood-grid, .polaroid-wall { gap: 22px; }
+.image-grid { margin-top: 32px; margin-bottom: 30px; }
+.food-card, .animal, .board-form, .wishes, .drawer,
+.audio-card, .upload-box { padding: 24px; }
+.timeline-item { margin-bottom: 44px; }
+.video-card { padding: 15px; }
+.audio-card { margin-top: 16px; }
+.mood-grid { margin: 28px 0; }
+.polaroid-wall { margin-top: 44px; margin-bottom: 28px; }
+.love-letter-card { padding: clamp(30px, 6vw, 64px); }
+.love-letter-card > p { margin: 27px 0; }
+.letter-quote { margin: 38px 0; }
+.queen-hero { margin-bottom: 0; }
+footer {
+  position: relative;
+  background: linear-gradient(to bottom, #eee7ed 0%, #e9e0e8 70%);
+}
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0; height: 58px;
+  transform: translateY(-99%);
+  background: linear-gradient(to bottom, transparent, #eee7ed);
+  pointer-events: none;
+}
+@media(max-width:700px) {
+  section:not(.queen-hero) { padding-top: 72px; padding-bottom: 72px; }
+  section:not(.queen-hero)::before,
+  section:not(.queen-hero)::after { height: 42px; }
+  .section-head { margin-bottom: 29px; }
+  .image-grid, .cafe-grid, .animals, .board-grid,
+  .video-grid, .mood-grid, .polaroid-wall { gap: 15px; }
+  .food-card, .animal, .board-form, .wishes, .drawer,
+  .audio-card, .upload-box { padding: 19px; }
+  .timeline-item { margin-bottom: 34px; }
+  .love-letter-card { padding: 27px 21px; }
+}
+
+
+/* Memory corner: a tiny universe, flower garden and photo collage */
+.memory-showcase .image-card{position:relative;min-height:330px;isolation:isolate;box-shadow:0 14px 34px #49364b18;transition:transform .35s,box-shadow .35s}
+.memory-showcase .image-card:hover{transform:translateY(-7px);box-shadow:0 22px 42px #49364b25}
+.universe-card{background:radial-gradient(ellipse at 50% 35%,#77749f 0%,#484968 48%,#292b45 100%)}
+.universe-art{position:absolute;inset:0 0 80px;overflow:hidden;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffffffb8 1px,transparent 1.5px);background-size:43px 43px,67px 67px;background-position:5px 8px,21px 30px}
+.universe-star{position:absolute;color:#fff3c9;text-shadow:0 0 12px #fff;animation:twinkle 2.5s ease-in-out infinite alternate}
+.star-a{left:18%;top:19%;font-size:26px}.star-b{right:18%;top:24%;font-size:34px;animation-delay:.7s}.star-c{left:72%;top:68%;font-size:20px;animation-delay:1.2s}
+.planet{position:absolute;border-radius:50%;box-shadow:inset -9px -8px 14px #171a3955,0 0 25px #ffffff24}
+.planet-one{width:76px;height:76px;left:27%;top:37%;background:linear-gradient(135deg,#f4c8c6,#b88fb7 65%,#746f9f)}
+.planet-two{width:37px;height:37px;right:23%;top:51%;background:linear-gradient(135deg,#f5d99c,#c58e9c)}
+.orbit{position:absolute;border:1px solid #ffffff6b;border-radius:50%;width:190px;height:75px;left:calc(50% - 95px);top:45%;transform:rotate(-24deg)}
+.orbit-two{width:245px;height:104px;left:calc(50% - 122px);top:40%;transform:rotate(27deg);border-color:#e5c9e77a}
+.universe-heart{position:absolute;left:48%;top:45%;font-size:30px;color:#fff0e8;text-shadow:0 0 18px #ffc4e9}
+@keyframes twinkle{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+.flowers-card{background:linear-gradient(145deg,#e7c8d4,#b8c5ad 58%,#9eaa9a)}
+.flower-garden{position:absolute;inset:12px 9px 82px;display:flex;align-content:center;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 5px;padding:12px 5px;overflow:hidden}
+.flower-garden span{font-size:clamp(23px,3vw,34px);filter:drop-shadow(0 4px 3px #5d485033);animation:flowerBob 3.2s ease-in-out infinite alternate;transform-origin:bottom center}
+.flower-garden span:nth-child(3n){animation-delay:.6s}.flower-garden span:nth-child(4n){animation-delay:1.1s}
+@keyframes flowerBob{from{transform:translateY(3px) rotate(-5deg)}to{transform:translateY(-5px) rotate(5deg)}}
+.memory-action{display:inline-block;margin-top:10px;border:1px solid #ffffff9c;background:#fffdf0e8;color:#765879;border-radius:22px;padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer;position:relative;z-index:2}
+.memory-action:hover{background:#fff;transform:translateY(-2px)}
+.cuteness-card{background:linear-gradient(145deg,#c7b6d5,#e4c4cf)}
+.cuteness-photos{position:absolute;inset:12px 12px 83px;display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:rotate(-2deg)}
+.cuteness-photos img{width:100%;height:100%;min-height:0;object-fit:cover;border:4px solid #fffdf8;box-shadow:0 5px 14px #33243b35;border-radius:4px;transition:transform .3s}
+.cuteness-photos img:nth-child(2){transform:rotate(3deg) translateY(5px)}.cuteness-photos img:nth-child(3){transform:rotate(-3deg)}.cuteness-photos img:nth-child(4){transform:rotate(2deg) translateY(-4px)}
+.cuteness-card .caption,.flowers-card .caption,.universe-card .caption{position:relative;z-index:1}
+@media(max-width:700px){.memory-showcase .image-card{min-height:310px}.universe-art{inset-bottom:78px}.cuteness-photos{inset:12px 15px 82px}}
+
+/* Certified cutiee: four extra permanent photos */
+.certified-gallery{margin:28px 0 8px;padding:clamp(18px,3vw,28px);border:1px solid #d9c9d8;background:linear-gradient(135deg,#fffaf2 0%,#f2e7ef 52%,#e9edf0 100%);border-radius:24px;box-shadow:0 12px 30px #49364b12}
+.certified-gallery-head{text-align:center;margin-bottom:18px}
+.certified-gallery-head .eyebrow{margin-bottom:7px}
+.certified-gallery-head h3{font:clamp(22px,3vw,30px) var(--serif);color:#765879;margin:0 0 6px}
+.certified-gallery-head p{font-size:13px;color:var(--muted);margin:0}
+.certified-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.certified-gallery-photo{margin:0;padding:7px 7px 12px;background:#fffdf8;border-radius:5px;box-shadow:0 7px 18px #49364b20;transform:rotate(var(--tilt,0deg));transition:transform .3s,box-shadow .3s}
+.certified-gallery-photo:nth-child(1){--tilt:-2deg}.certified-gallery-photo:nth-child(2){--tilt:1.5deg}.certified-gallery-photo:nth-child(3){--tilt:-1deg}.certified-gallery-photo:nth-child(4){--tilt:2deg}
+.certified-gallery-photo:hover{transform:translateY(-6px) rotate(0deg);box-shadow:0 14px 26px #49364b2b}
+.certified-gallery-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#eee}
+.certified-gallery-photo figcaption{text-align:center;padding-top:9px;font:13px var(--serif);color:#886c83}
+@media(max-width:700px){.certified-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.certified-gallery{margin-top:22px}}
+
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home">a little world <span>for her ♡</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#memories">Memories</a><a href="#cafe">Café</a><a href="#game">Bubble</a>
+      <a href="#animals">Animals</a><a href="#future">Future</a><a href="#timeline">Apology</a>
+      <a href="#mood">Mood</a><a href="#surprise">Surprise</a><a href="#heartstorm">Heartstorm</a>
+      <a href="#polaroids">Polaroids</a><a href="#love-notes">Love letter</a><a href="#vault">Vault</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Queen poster cover -->
+  <section id="home" class="queen-hero">
+    <a href="#memories" class="queen-poster-link" aria-label="Enter Shrushti's little world">
+      <img src="media/images/queen-poster.png" alt="Mrs Heheh Queen - a pixel-art world made for Shrushti" class="queen-poster">
+    </a>
+  </section>
+
+  <!-- Memory corner -->
+  <section id="memories" class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">01 · The Memory Corner</div>
+      <h2>Little moments, <em>kept close.</em></h2>
+      <p class="lead">A little corner for photos, familiar favourites and memories still waiting to happen.</p>
+    </div>
+    <div class="image-grid reveal memory-showcase">
+      <article class="image-card universe-card">
+        <div class="universe-art" aria-hidden="true"><span class="universe-star star-a">✦</span><span class="universe-star star-b">✧</span><span class="universe-star star-c">✦</span><span class="planet planet-one"></span><span class="planet planet-two"></span><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="universe-heart">♡</span></div>
+        <div class="caption"><h3>Our little universe</h3><p>A whole sky of tiny moments, with so many more stars left to add.</p><button class="memory-action" onclick="universeWish()">Make a little wish ✧</button></div>
+      </article>
+      <article class="image-card flowers-card">
+        <div class="flower-garden" id="flowerGarden" aria-label="A garden of virtual flowers"><span>🌷</span><span>🌹</span><span>🌸</span><span>🌼</span><span>💐</span><span>🌺</span><span>🌷</span><span>🌻</span><span>🌸</span><span>🌹</span><span>🪻</span><span>🌼</span><span>💮</span><span>🌷</span><span>🌺</span><span>🌸</span><span>🌹</span><span>🌻</span><span>🪷</span><span>💐</span><span>🌼</span><span>🌷</span><span>🌸</span><span>🌺</span></div>
+        <div class="caption"><h3>Flowers for you</h3><p>A ridiculous number of flowers. Still not as lovely as the person they're for.</p><button class="memory-action" onclick="sendBouquet()">Send another bouquet ♡</button></div>
+      </article>
+      <article class="image-card cuteness-card">
+        <div class="cuteness-photos">
+          <img src="media/images/us-1.jpg" alt="Shrushti, a favourite photo" loading="lazy">
+          <img src="media/images/us-2.jpg" alt="Shrushti, another lovely moment" loading="lazy">
+          <img src="media/images/us-3.jpg" alt="A photo to keep close" loading="lazy">
+          <img src="media/images/us-4.jpg" alt="Another favourite photo" loading="lazy">
+        </div>
+        <div class="caption"><h3>Certified cuteness</h3><p>Four little reminders that the camera roll has excellent taste.</p></div>
+      </article>
+    </div>
+    <section class="certified-gallery reveal" aria-labelledby="certifiedGalleryTitle">
+      <div class="certified-gallery-head">
+        <div class="eyebrow">A LITTLE EXTRA ADMIRATION</div>
+        <h3 id="certifiedGalleryTitle">Certified cutiee · the photo collection ♡</h3>
+        <p>Four more moments, because four could never be enough.</p>
+      </div>
+      <div class="certified-gallery-grid">
+        <figure class="certified-gallery-photo"><img src="media/images/certified-cutiee/cutie-1.jpg" alt="A favourite photo of Shrushti" loading="lazy"><figcaption>Little sunshine ♡</figcaption></figure>
+        <figure class="certified-gallery-photo"><img src="media/images/certified-cutiee/cutie-2.jpg" alt="Another lovely photo of Shrushti" loading="lazy"><figcaption>Too cute, honestly</figcaption></figure>
+        <figure class="certified-gallery-photo"><img src="media/images/certified-cutiee/cutie-3.jpg" alt="A sweet moment of Shrushti" loading="lazy"><figcaption>Queen behaviour ✧</figcaption></figure>
+        <figure class="certified-gallery-photo"><img src="media/images/certified-cutiee/cutie-4.jpg" alt="One more favourite photo of Shrushti" loading="lazy"><figcaption>One to keep forever</figcaption></figure>
+      </div>
+    </section>
+    <div class="upload-box reveal">
+      <label for="photoUpload">＋ ADD EXTRA PHOTOS (LOCAL PREVIEW)</label>
+      <input id="photoUpload" type="file" accept="image/*" multiple>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px">These previews stay in this page session; they are not uploaded.</p>
+      <div class="upload-grid" id="uploadGrid"></div>
+    </div>
+  </section>
+
+  <!-- Cafe -->
+  <section id="cafe"><div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">02 · Café Heheh</div><h2>Order something <em>chatpata.</em></h2><p class="lead">A very serious café with a very unserious menu. No bills. Extra chutney.</p></div>
+    <div class="cafe-grid reveal">
+      <article class="food-card"><h3>🥟 Momos</h3><p>The house favourite. A momo break can fix a surprising number of situations.</p><div class="order-line"><span>Extra chutney, obviously</span><button class="text-link" onclick="order('Momos')">ORDER ↗</button></div></article>
+      <article class="food-card"><h3>🍫 Chocolate</h3><p>Emergency dessert for happy, sad, or “I don't know why” days.</p><div class="order-line"><span>Unlimited imaginary supply</span><button class="text-link" onclick="order('Chocolate')">ORDER ↗</button></div></article>
+      <article class="food-card"><h3>🥤 Chaas</h3><p>Cold, refreshing and officially approved by this café.</p><div class="order-line"><span>One chilled glass</span><button class="text-link" onclick="order('Chaas')">ORDER ↗</button></div></article>
+    </div>
+  </div></section>
+
+  <!-- Bubble break -->
+  <section id="game"><div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">03 · A Tiny Distraction</div><h2>Bubble Break</h2><p class="lead">Tap the bubbles. Collect absolutely nothing useful. Enjoy anyway.</p></div>
+    <div class="bubble-board reveal" id="bubbleBoard"></div><div class="score">Score: <span id="score">0</span> ✦</div>
+    <div style="text-align:center;margin-top:15px"><button class="btn" onclick="resetGame()">Start again ↻</button></div>
+  </div></section>
+
+  <!-- Animal sanctuary -->
+  <section id="animals" class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">04 · Animal Sanctuary</div><h2>Small creatures, <em>big personalities.</em></h2><p class="lead">A peaceful corner dedicated to tiny animals and their extremely important business.</p></div>
+    <div class="animals reveal">
+      <article class="animal"><div class="animal-icon">🐱</div><h3>Mochi</h3><p>Chief nap officer.</p><button onclick="pet('Mochi')">Say hello</button></article>
+      <article class="animal"><div class="animal-icon">🐈</div><h3>Totoro</h3><p>Professional chaos manager.</p><button onclick="pet('Totoro')">Say hello</button></article>
+      <article class="animal"><div class="animal-icon">🐈‍⬛</div><h3>Luna</h3><p>Part-time heart thief.</p><button onclick="pet('Luna')">Say hello</button></article>
+      <article class="animal"><div class="animal-icon">🐾</div><h3>Pochita</h3><p>Small. Sweet. Suspicious.</p><button onclick="pet('Pochita')">Say hello</button></article>
+    </div>
+  </section>
+
+  <!-- Future board -->
+  <section id="future" class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">05 · The Future Board</div><h2>Things to look <em>forward to.</em></h2><p class="lead">A small collection of wishes, plans and random things worth looking forward to.</p></div>
+    <div class="board-grid reveal">
+      <div class="board-form"><h3>Add a little wish</h3><textarea id="wishInput" placeholder="A place to go, a food to try, a silly plan..."></textarea><button class="btn sage" style="margin-top:10px" onclick="addWish()">Pin this wish ↗</button></div>
+      <div class="wishes" id="wishes"></div>
+    </div>
+  </section>
+
+  <!-- Apology timeline -->
+  <section id="timeline" class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">06 · The Apology Timeline</div><h2>Okay, Madam. <em>Hear me out.</em></h2><p class="lead">A little sincere, a little silly. These recordings are made just for you.</p></div>
+    <div class="timeline">
+      <article class="timeline-item reveal"><div class="number">PART 01 · THE OPENING</div><h3>First, an official apology.</h3><p>For the times I've been silly, annoying or missed the mark. I'm learning, and I want to do better.</p>
+        <div class="video-grid">
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/apology.mp4" type="video/mp4"></video><h4>The official apology</h4></div>
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/funny.mp4" type="video/mp4"></video><h4>Breaking the tension</h4></div>
+        </div>
+      </article>
+      <article class="timeline-item reveal"><div class="number">PART 02 · PEACE OFFERINGS</div><h3>Evidence of my serious efforts.</h3><p>Some gestures are too silly to explain. They're better watched.</p>
+        <div class="video-grid">
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/bicepheart.mp4" type="video/mp4"></video><h4>A little heart</h4></div>
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/hairheart.mp4" type="video/mp4"></video><h4>Handmade-ish affection</h4></div>
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/heartmadebyhair.mp4" type="video/mp4"></video><h4>Questionable talent</h4></div>
+          <div class="video-card"><video controls playsinline preload="metadata"><source src="media/videos/chaarkadamASL.mp4" type="video/mp4"></video><h4>A special little message</h4></div>
+        </div>
+      </article>
+      <article class="timeline-item reveal"><div class="number">PART 03 · THE PROMISE</div><h3>Less guessing, more listening.</h3><p>I want to keep learning how to understand you better, communicate properly and make space for the silly and serious moments alike.</p></article>
+    </div>
+    <div class="audio-card reveal"><strong>A little voice note</strong><audio controls preload="metadata"><source src="media/voice-notes/sorry.m4a" type="audio/mp4"></audio></div>
+  </section>
+
+  <!-- Mood rescue -->
+  <section id="mood" class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">07 · Mood Rescue Centre</div><h2>What kind of day <em>are we having?</em></h2><p class="lead">Choose a mood and find something for it. A voice note or a silly distraction awaits.</p></div>
+    <div class="mood-grid reveal">
+      <button class="mood-btn" onclick="showMood('low',this)"><span>Feeling low</span><small>A little comfort</small></button>
+      <button class="mood-btn" onclick="showMood('irritated',this)"><span>Irritated</span><small>Time for nonsense</small></button>
+      <button class="mood-btn" onclick="showMood('reassurance',this)"><span>Need reassurance</span><small>A reminder for you</small></button>
+      <button class="mood-btn" onclick="showMood('laugh',this)"><span>Make me laugh</span><small>A certified silly video</small></button>
+    </div>
+    <div id="moodResult" class="reveal"><h3>Pick a mood above.</h3><p>Your little audio corner will appear here.</p></div>
+    <div class="audio-card reveal"><strong>A reminder that you're appreciated</strong><audio controls preload="metadata"><source src="media/voice-notes/ilysm.m4a" type="audio/mp4"></audio></div>
+    <div class="audio-card reveal"><strong>Whenever you need support</strong><audio controls preload="metadata"><source src="media/voice-notes/support.m4a" type="audio/mp4"></audio></div>
+    <div class="audio-card reveal"><strong>A little reassurance</strong><audio controls preload="metadata"><source src="media/voice-notes/loveeeeeeyouuuuuu.m4a" type="audio/mp4"></audio></div>
+    <div class="audio-card reveal"><strong>One more apology, madam</strong><audio controls preload="metadata"><source src="media/voice-notes/sorry(2).m4a" type="audio/mp4"></audio></div>
+  </section>
+
+  <!-- Surprise drawer -->
+  <section id="surprise"><div class="wrap surprise-inner">
+    <div><div class="eyebrow">08 · The Surprise Drawer</div><h2 class="reveal">Something small.<br><em>Just because.</em></h2><p class="lead reveal">A random little message from the drawer. No occasion required.</p></div>
+    <div class="drawer reveal"><div class="drawer-icon">✉️</div><div class="drawer-message" id="surpriseMessage">There is a tiny surprise waiting in here.</div><button class="btn sage" onclick="openSurprise()">Open a surprise ↗</button><audio id="kissesAudio" style="display:none;margin-top:12px" controls preload="metadata"><source src="media/voice-notes/kisses.m4a" type="audio/mp4"></audio></div>
+  </div></section>
+
+  <!-- Anger department -->
+  <section id="anger"><div class="wrap"><div class="anger-card reveal">
+    <div class="eyebrow">09 · A Very Official Institution</div><h2>Madam's Anger Management Dept.</h2><p>Welcome. Your complaint is important to us. Our highly unqualified team is preparing a response.</p>
+    <div id="angerOutput">Please submit your complaint, madam.</div><button class="btn" onclick="angerResponse()">Submit complaint ↗</button>
+  </div></div></section>
+
+  <!-- Heartstorm -->
+  <section id="heartstorm" class="heartstorm-section">
+    <div class="section-head reveal"><div class="eyebrow">10 · SPECIAL DELIVERY</div><h2>A little attack <em>of affection.</em></h2><p class="lead" style="margin:0 auto 25px">One button. An unreasonable amount of hearts. A tiny voice note, just for you.</p></div>
+    <button class="heartstorm-button" onclick="startHeartstorm()">♥ Open your affection delivery</button>
+  </section>
+  <div id="heartstorm-overlay" class="heartstorm-overlay" aria-hidden="true">
+    <div id="heartstorm-particles"></div>
+    <div class="heartstorm-message">
+      <div class="storm-crown">♡</div><p class="storm-small">SPECIAL DELIVERY FOR</p>
+      <h2>MRS HEHEH QUEEN</h2><p class="storm-main">A million hearts wouldn't be enough.</p>
+      <p class="storm-sub">So here's a little shower of them, just for you.</p>
+      <button onclick="closeHeartstorm()" class="storm-close">Return to our little world ✦</button>
+    </div>
+  </div>
+  <audio id="heartstorm-audio" src="media/voice-notes/kisses.m4a" preload="auto"></audio>
+
+  <!-- Polaroid wall -->
+  <section id="polaroids" class="polaroid-section">
+    <div class="section-head wrap reveal" style="text-align:center"><div class="eyebrow">11 · LITTLE MOMENTS, FOREVER</div><h2>Our little <em>memory wall.</em></h2><p class="lead" style="margin:auto">A scrapbook of moments I want to keep close. Replace these photos with yours.</p></div>
+    <div class="polaroid-wall wrap">
+      <figure class="polaroid tilt-left"><img src="media/images/us-1.jpg" alt="A favourite memory together"><figcaption>My favourite kind of day ♡</figcaption></figure>
+      <figure class="polaroid tilt-right"><img src="media/images/us-2.jpg" alt="A special memory together"><figcaption>Just us being us</figcaption></figure>
+      <figure class="polaroid tilt-left"><img src="media/images/us-3.jpg" alt="Another memory together"><figcaption>One for the memory book ✦</figcaption></figure>
+      <figure class="polaroid tilt-right"><img src="media/images/us-4.jpg" alt="A moment worth keeping"><figcaption>And many more to come</figcaption></figure>
+    </div>
+    <p class="polaroid-note">A little wall for all the moments I never want to forget.</p>
+  </section>
+
+  <!-- Love letter -->
+  <section id="love-notes" class="love-notes-section">
+    <div class="section-head wrap reveal" style="text-align:center"><div class="eyebrow">12 · IF ONLY WORDS WERE ENOUGH</div><h2>A thousand little things <em>I love about you.</em></h2><p class="lead" style="margin:auto">For the person who makes ordinary moments feel special.</p></div>
+    <article class="love-letter-card">
+      <div class="letter-decoration">♡</div>
+      <p class="letter-greeting">To my favourite human, Shrushti,</p>
+      <p>I think “I love you” is such a small sentence for something that feels this enormous. It's beautiful, but sometimes I wish there were a thousand different words for everything I feel when I think about you.</p>
+      <p>I'm genuinely obsessed with the little things that make you you. Your smile, your expressions, the way you talk, your childish moments, your teasing, your random chaos and even the tiniest things you probably don't notice about yourself. I could spend an entire lifetime watching you talk about something you're excited about and still wish I had more time.</p>
+      <div class="letter-photo"><img src="media/images/us-2.jpg" alt="A favourite photo"><span>That smile. I could write entire books about it.</span></div>
+      <p>If my life were a film, I'd want you to be the most beautiful story in it. Not just one scene, not just one chapter, but all of them. I wish I could have known every version of you: the little girl you once were, the person you're becoming today, and the wonderful woman you'll grow into. I'd want to hear all your stories, know all your little dreams and discover all the things that make you smile.</p>
+      <p>And I want you to know that you don't have to be perfect around me. You can be happy, upset, confused, silly, quiet, dramatic or completely unreasonable sometimes. You're allowed to make mistakes, learn, change and grow. I want to understand you, encourage you and support you as you become whoever you want to be.</p>
+      <div class="letter-quote">“I don't just want to know the version of you standing in front of me. I want to keep discovering every version of you.”</div>
+      <p>I want the ordinary days, the ridiculous conversations, the random food adventures, the laughter over absolutely nothing and the moments that become memories without us even realising it. I want to celebrate your little victories and remind you that you're capable of so much when you doubt yourself.</p>
+      <div class="letter-photo" style="max-width:245px;transform:rotate(-2deg)"><img src="media/images/us-3.jpg" alt="Another memory together"><span>One of my favourite people. Always.</span></div>
+      <p>And honestly, you're so unbelievably cute that sometimes I don't even know what to do with myself. I want to hug you for a little longer, hold your hand, steal a few kisses and annoy you with affection until you tell me I've had enough. I want to make you laugh on your worst days and give you reasons to smile on the ordinary ones.</p>
+      <p>I don't know every detail of what the future holds, but I know I'd love to keep choosing you, keep learning about you and keep building something beautiful together. I want you in my present, and I hope we get to make countless memories in the future too.</p>
+      <p>So if I ever say “I love you” and it sounds too small, remember that it carries all of this with it. Every little thing I notice, every smile I adore, every memory I treasure and every hope I have for us.</p>
+      <p class="letter-ending">I love you, Shrushti. In all your versions, in all your little moods, and in all the ordinary and extraordinary moments still waiting for us.</p>
+      <div class="letter-signature">Made with all my heart ♡</div>
+    </article>
+  </section>
+
+  <!-- Midnight vault -->
+  <section id="vault"><div class="wrap">
+    <div class="eyebrow">13 · A LITTLE SECRET CORNER</div><h2>The Midnight Vault</h2><p class="lead" style="margin:10px auto">A little note is waiting inside.</p>
+    <div class="vault-box reveal"><div style="font:22px var(--serif)">Only for Madam ♡</div><p style="font-size:12px;color:#dfd2e4">Enter the secret phrase.</p>
+      <input type="password" id="vaultPass" placeholder="Your secret phrase" autocomplete="off">
+      <button class="btn" onclick="unlockVault()">Unlock the note</button>
+      <div id="vaultMessage"><h3>Dear Shrushti,</h3>I wanted to make you a little corner of the internet that feels like a collection of small things made with care. There are silly videos, tiny surprises, familiar favourites, and a few reminders for the days when you need them.<br><br>I hope this makes you smile, laugh, or at least roll your eyes a bit at me.<br><br>Happy New Year 2027. Here's to more stories, more laughter, more food, and more little moments worth keeping.<br><br><em>Made with care, just for you.</em></div>
+    </div>
+    <p style="font-size:10px;color:#c9bdce;margin-top:15px">(This password gate is just for fun, not secure.)</p>
+  </div></section>
+</main>
+
+<footer><div class="eyebrow">A little world, made for one person</div><h2>That's all for now, Shrushti.</h2><p>Keep being wonderfully, unmistakably you. ♡</p><p style="margin-top:18px">01 · 01 · 2027</p></footer>
+
+<button class="music-control" id="musicBtn" aria-label="Play background music"><span class="disc">♫</span><span id="musicLabel">Play Tuu</span></button>
+<audio id="bgMusic" loop preload="metadata"><source src="media/music/tuu.mp3" type="audio/mpeg"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+function toast(message){
+  const node=$("toast");
+  node.textContent=message;
+  node.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>node.classList.remove("show"),2400);
+}
+
+/* Mobile navigation */
+$("menuBtn").addEventListener("click",()=>{
+  const open=$("navlinks").classList.toggle("open");
+  $("menuBtn").setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll(".navlinks a").forEach(link=>link.addEventListener("click",()=>{
+  $("navlinks").classList.remove("open");
+  $("menuBtn").setAttribute("aria-expanded","false");
+}));
+
+/* Reveal animations */
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+}
+
+/* Café and animal interactions */
+function order(item){toast(item+" added to the imaginary order!");}
+function pet(name){toast(name+" says hello. And probably wants snacks.");}
+
+/* Bubble game */
+let score=0;
+function resetGame(){
+  score=0;
+  $("score").textContent=score;
+  const board=$("bubbleBoard");
+  board.innerHTML="";
+  const symbols=["✦","○","♡","✧"];
+  for(let i=0;i<18;i++){
+    const bubble=document.createElement("button");
+    bubble.className="bubble";
+    bubble.type="button";
+    bubble.textContent=symbols[i%symbols.length];
+    bubble.setAttribute("aria-label","Pop bubble");
+    bubble.addEventListener("click",()=>{
+      if(bubble.disabled)return;
+      bubble.disabled=true;
+      bubble.style.opacity=".25";
+      bubble.style.transform="scale(.75)";
+      score++;
+      $("score").textContent=score;
+      if(score===18)toast("Bubble champion!");
+    });
+    board.appendChild(bubble);
+  }
+}
+resetGame();
+
+/* Local photo previews */
+$("photoUpload").addEventListener("change",event=>{
+  const grid=$("uploadGrid");
+  grid.innerHTML="";
+  Array.from(event.target.files||[]).slice(0,12).forEach(file=>{
+    if(!file.type.startsWith("image/"))return;
+    const image=document.createElement("img");
+    image.alt="Your memory";
+    const reader=new FileReader();
+    reader.onload=e=>{image.src=e.target.result;};
+    reader.readAsDataURL(file);
+    grid.appendChild(image);
+  });
+});
+
+/* Future wishes: stored in this browser */
+const wishKey="shrushti_future_wishes";
+function getWishes(){
+  try{return JSON.parse(localStorage.getItem(wishKey)||"[]");}
+  catch(error){return [];}
+}
+function renderWishes(){
+  const list=$("wishes");
+  list.innerHTML="";
+  const wishes=getWishes();
+  if(!wishes.length){
+    const empty=document.createElement("p");
+    empty.textContent="Your little wishes will appear here.";
+    empty.style.color="var(--muted)";
+    list.appendChild(empty);
+    return;
+  }
+  wishes.forEach((wish,index)=>{
+    const row=document.createElement("div");
+    row.className="wish";
+    const text=document.createElement("span");
+    text.textContent=wish;
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.textContent="×";
+    remove.setAttribute("aria-label","Delete wish");
+    remove.addEventListener("click",()=>{
+      const updated=getWishes();
+      updated.splice(index,1);
+      localStorage.setItem(wishKey,JSON.stringify(updated));
+      renderWishes();
+    });
+    row.append(text,remove);
+    list.appendChild(row);
+  });
+}
+function addWish(){
+  const field=$("wishInput");
+  const value=field.value.trim();
+  if(!value){toast("Write a little wish first.");return;}
+  const wishes=getWishes();
+  wishes.push(value);
+  localStorage.setItem(wishKey,JSON.stringify(wishes));
+  field.value="";
+  renderWishes();
+  toast("Wish pinned.");
+}
+renderWishes();
+
+/* Mood Rescue */
+const moodData={
+  low:{title:"A softer moment.",text:"You don't have to fix everything right now. Take a breath and let this be a small pause.",src:"media/voice-notes/support.m4a"},
+  irritated:{title:"Distraction time!",text:"This department recommends a snack, a little breathing room and some harmless nonsense.",src:"media/voice-notes/kisses.m4a"},
+  reassurance:{title:"A little reminder.",text:"You matter. Your feelings matter. You deserve patience, kindness and people who make an effort to understand you.",src:"media/voice-notes/loveeeeeeyouuuuuu.m4a"},
+  laugh:{title:"Emergency nonsense delivered!",text:"Prescription: watch something silly. Side effects may include eye rolls.",src:"media/videos/funny.mp4",video:true}
+};
+function showMood(key,button){
+  document.querySelectorAll(".mood-btn").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  const data=moodData[key];
+  const box=$("moodResult");
+  box.innerHTML="";
+  const heading=document.createElement("h3");
+  heading.textContent=data.title;
+  const paragraph=document.createElement("p");
+  paragraph.textContent=data.text;
+  const media=document.createElement(data.video?"video":"audio");
+  media.controls=true;
+  media.preload="metadata";
+  if(data.video){media.playsInline=true;media.style.width="100%";media.style.maxHeight="260px";}
+  const source=document.createElement("source");
+  source.src=data.src;
+  source.type=data.video?"video/mp4":"audio/mp4";
+  media.appendChild(source);
+  box.append(heading,paragraph,media);
+}
+
+/* Surprise drawer */
+const surprises=[
+  "Your laugh deserves its own little soundtrack.",
+  "Official notice: you are allowed to have a slow day.",
+  "Somewhere, a cat is being dramatic. Probably thinking of you.",
+  "You make ordinary days feel less ordinary.",
+  "Reminder: momos are always a valid plan.",
+  "A tiny flower, because flowers are nice.",
+  "You are appreciated. Even on your chaotic days.",
+  "This drawer exists purely to make you smile.",
+  "Breaking news: Madam remains exceptionally adorable.",
+  "Please collect one imaginary chocolate. No paperwork required."
+];
+let lastSurprise=-1;
+function openSurprise(){
+  let index=Math.floor(Math.random()*surprises.length);
+  if(index===lastSurprise)index=(index+1)%surprises.length;
+  lastSurprise=index;
+  $("surpriseMessage").textContent=surprises[index];
+  const audio=$("kissesAudio");
+  audio.style.display="block";
+  audio.currentTime=0;
+  audio.play().catch(()=>toast("Tap play on the voice note if it didn't start."));
+}
+
+/* Anger department */
+const angerLines=[
+  "Complaint received. Resolution: one imaginary chocolate is on its way.",
+  "We apologize for the inconvenience. Please accept this digital flower.",
+  "Our team recommends a snack break and a very dramatic sigh.",
+  "Your anger is noted. Please enjoy this complimentary momo.",
+  "The committee has decided that listening carefully is the correct action.",
+  "Madam's complaint has been escalated to the CEO (me)."
+];
+function angerResponse(){
+  $("angerOutput").textContent=angerLines[Math.floor(Math.random()*angerLines.length)];
+}
+
+/* Midnight Vault */
+function unlockVault(){
+  const pass=$("vaultPass").value.trim().toLowerCase();
+  if(pass==="mrs heheh queen"){
+    $("vaultMessage").style.display="block";
+    toast("Vault unlocked.");
+  }else{
+    toast("Hmm, that's not quite it.");
+  }
+}
+$("vaultPass").addEventListener("keydown",event=>{
+  if(event.key==="Enter")unlockVault();
+});
+
+/* Heartstorm full-screen surprise */
+let heartstormInterval=null;
+const heartSymbols=["♥","♡","💗","💖","💞","💋","💕","✦"];
+function createStormParticle(){
+  const layer=$("heartstorm-particles");
+  if(!layer)return;
+  const particle=document.createElement("span");
+  particle.className="storm-particle";
+  particle.textContent=heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+  particle.style.left=(Math.random()*100)+"%";
+  particle.style.fontSize=(18+Math.random()*34)+"px";
+  particle.style.animationDuration=(4+Math.random()*4)+"s";
+  layer.appendChild(particle);
+  setTimeout(()=>particle.remove(),8500);
+}
+function startHeartstorm(){
+  const overlay=$("heartstorm-overlay");
+  const layer=$("heartstorm-particles");
+  const audio=$("heartstorm-audio");
+  overlay.classList.add("active");
+  overlay.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  layer.innerHTML="";
+  for(let i=0;i<48;i++)setTimeout(createStormParticle,i*55);
+  clearInterval(heartstormInterval);
+  heartstormInterval=setInterval(createStormParticle,210);
+  audio.currentTime=0;
+  audio.play().catch(()=>toast("If the voice note doesn't start, check the kisses.m4a file."));
+}
+function closeHeartstorm(){
+  $("heartstorm-overlay").classList.remove("active");
+  $("heartstorm-overlay").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  const audio=$("heartstorm-audio");
+  audio.pause();
+  audio.currentTime=0;
+  clearInterval(heartstormInterval);
+  $("heartstorm-particles").innerHTML="";
+}
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&$("heartstorm-overlay").classList.contains("active"))closeHeartstorm();
+});
+
+/* Background music: starts only after the visitor taps */
+const music=$("bgMusic");
+const musicBtn=$("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+  if(music.paused){
+    try{
+      await music.play();
+      musicBtn.classList.add("playing");
+      $("musicLabel").textContent="Pause Tuu";
+      musicBtn.setAttribute("aria-label","Pause background music");
+    }catch(error){
+      toast("Couldn't play music. Check media/music/tuu.mp3.");
+    }
+  }else{
+    music.pause();
+    musicBtn.classList.remove("playing");
+    $("musicLabel").textContent="Play Tuu";
+    musicBtn.setAttribute("aria-label","Play background music");
+  }
+});
+music.addEventListener("ended",()=>{
+  musicBtn.classList.remove("playing");
+  $("musicLabel").textContent="Play Tuu";
+});
+
+/* Interactive gifts inside the Memory Corner */
+function universeWish(){
+  const wishes=["May your days always find a little starlight. ✦","Here's to a thousand tiny adventures still waiting for us. ♡","If every happy moment were a star, this sky would never be dark. ✧","One little universe, with room for all your dreams. 🌙"];
+  toast(wishes[Math.floor(Math.random()*wishes.length)]);
+}
+function sendBouquet(){
+  const garden=$("flowerGarden");
+  const blooms=["🌷","🌹","🌸","🌼","💐","🌺","🌻","🪻","💮","🪷"];
+  for(let i=0;i<12;i++){
+    const bloom=document.createElement("span");
+    bloom.textContent=blooms[Math.floor(Math.random()*blooms.length)];
+    bloom.style.animationDelay=(Math.random()*1.4)+"s";
+    garden.appendChild(bloom);
+  }
+  toast("A whole new bouquet, just for you. 💐");
+}
+
+</script>
+</body>
+</html>
